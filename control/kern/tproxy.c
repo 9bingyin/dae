@@ -1815,8 +1815,11 @@ static __always_inline int get_pid_pname(struct pid_pname *pid_pname)
 	u8 offset = ctx.l;
 
 	for (u8 i = 0; i < TASK_COMM_LEN; i++) {
-		if (offset + i < MAX_ARG_LEN && arg_buf[offset + i] != '\0') {
-			pid_pname->pname[i] = arg_buf[offset + i];
+		__u32 pos = offset + i;
+		// Keep Clang from splitting the checked index from the stack access.
+		barrier_var(pos);
+		if (pos < MAX_ARG_LEN && arg_buf[pos] != '\0') {
+			pid_pname->pname[i] = arg_buf[pos];
 		} else {
 			pid_pname->pname[i] = '\0';
 			break;
