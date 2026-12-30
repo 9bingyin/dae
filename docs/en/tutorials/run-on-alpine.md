@@ -1,6 +1,7 @@
 # Run on Alpine Linux
 
-**Note:** 
+**Note:**
+
 1. Alpine Linux 3.18 or newer verison has full eBPF support out-of-box, older version of Alpine Linux need to build kernel by yourself.
 2. From version 3.20, Alpine Linux has officially disabled some features dae needed beacuse of Alpine Linux's cross CPU architectures compatibility, so only `linux-virt` can be used to run dae defaultly. For `linux-lts` or `linux-edge`, you should build the kernel by yourself.
 3. This tutorial is for Alpine Linux 3.20 and newer.
@@ -53,7 +54,7 @@ Be careful that the format of the script `/etc/init.d/sysfs` must be correct, or
 
 ## Install dae
 
-Installer: <https://github.com/daeuniverse/dae-installer/>
+Installer: <https://github.com/daeuniverse/dae-installer>
 
 This installer offered an OpenRC service script of dae, after installation, you should add a config file to `/usr/local/etc/dae/config.dae`, then set its permission to 600 or 640:
 

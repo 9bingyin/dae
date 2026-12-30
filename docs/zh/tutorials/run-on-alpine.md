@@ -1,6 +1,7 @@
 # 在 Alpine Linux 上运行
 
-**注意：** 
+**注意：**
+
 1. Alpine Linux 3.18 或更新版本已完全支持开箱即用的 eBPF，旧版本的 Alpine Linux 需要自己构建内核。
 2. 从 3.20 版开始，由于 Alpine Linux 的跨 CPU 架构兼容性问题，官方禁用了 dae 所需的一些功能，因此默认情况下只能使用 `linux-virt` 运行 dae。对于 `linux-lts` 或 `linux-edge`，你应该自己构建内核。
 3. 本教程适用于 Alpine Linux 3.20 及更新版本。
@@ -53,7 +54,7 @@ vi /etc/init.d/sysfs
 
 ## 安装 dae
 
-安装程序： <https://github.com/daeuniverse/dae-installer/>
+安装程序： <https://github.com/daeuniverse/dae-installer>
 
 此安装程序提供了一个 dae 的 OpenRC 服务脚本，安装后，您需要在 `/usr/local/etc/dae/config.dae` 中添加一个配置文件，然后将其权限设置为 600 或 640：
 

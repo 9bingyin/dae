@@ -61,4 +61,4 @@ After fine tuning, run dae:
 ./dae run -c example.dae
 ```
 
-> **Note**: Alternatively, you may run dae as a daemon (systemd) service. Check out more details [HERE](run-as-daemon.md).
+> **Note**: Alternatively, you can [run dae as a systemd service](run-as-daemon.md).
