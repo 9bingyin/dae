@@ -187,30 +187,13 @@ func (ns *DaeNetns) setupRoutingPolicy() (err error) {
 	ip rule add fwmark 0x8000000/0x8000000 table 2023
 	ip -6 rule add fwmark 0x8000000/0x8000000 table 2023
 	*/
-	rules := []netlink.Rule{{
-		SuppressIfgroup:   -1,
-		SuppressPrefixlen: -1,
-		Priority:          -1,
-		Goto:              -1,
-		Flow:              -1,
-		Family:            unix.AF_INET,
-		Table:             table,
-		Mark:              int(consts.TproxyMark),
-		Mask:              int(consts.TproxyMark),
-	}, {
-		SuppressIfgroup:   -1,
-		SuppressPrefixlen: -1,
-		Priority:          -1,
-		Goto:              -1,
-		Flow:              -1,
-		Family:            unix.AF_INET6,
-		Table:             table,
-		Mark:              int(consts.TproxyMark),
-		Mask:              int(consts.TproxyMark),
-	}}
-
-	for _, rule := range rules {
-		if err = netlink.RuleAdd(&rule); err != nil {
+	for _, family := range []int{unix.AF_INET, unix.AF_INET6} {
+		rule := netlink.NewRule()
+		rule.Family = family
+		rule.Table = table
+		rule.Mark = consts.TproxyMark
+		rule.Mask = new(consts.TproxyMark)
+		if err = netlink.RuleAdd(rule); err != nil {
 			if rule.Family == unix.AF_INET6 {
 				// ipv6
 				ns.log.Warnln("IpRuleAdd: Bad IPv6 support. Perhaps your machine disabled IPv6 (need CONFIG_IPV6_MULTIPLE_TABLES).")

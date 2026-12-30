@@ -39,7 +39,7 @@
               export STRIP=llvm-strip
             '';
             packages = [
-              pkgs.go
+              pkgs.go_1_26
               llvmPackages.clang-unwrapped
               llvmPackages.llvm
               pkgs.gnumake

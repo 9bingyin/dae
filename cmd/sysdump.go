@@ -107,56 +107,6 @@ func scopeToString(scope netlink.Scope) string {
 	}
 }
 
-// Translate protocol enum into semantic words
-func protocolToString(proto int) string {
-	switch proto {
-	case unix.RTPROT_BABEL:
-		return "babel"
-	case unix.RTPROT_BGP:
-		return "bgp"
-	case unix.RTPROT_BIRD:
-		return "bird"
-	case unix.RTPROT_BOOT:
-		return "boot"
-	case unix.RTPROT_DHCP:
-		return "dhcp"
-	case unix.RTPROT_DNROUTED:
-		return "dnrouted"
-	case unix.RTPROT_EIGRP:
-		return "eigrp"
-	case unix.RTPROT_GATED:
-		return "gated"
-	case unix.RTPROT_ISIS:
-		return "isis"
-	case unix.RTPROT_KERNEL:
-		return "kernel"
-	case unix.RTPROT_MROUTED:
-		return "mrouted"
-	case unix.RTPROT_MRT:
-		return "mrt"
-	case unix.RTPROT_NTK:
-		return "ntk"
-	case unix.RTPROT_OSPF:
-		return "ospf"
-	case unix.RTPROT_RA:
-		return "ra"
-	case unix.RTPROT_REDIRECT:
-		return "redirect"
-	case unix.RTPROT_RIP:
-		return "rip"
-	case unix.RTPROT_STATIC:
-		return "static"
-	case unix.RTPROT_UNSPEC:
-		return "unspec"
-	case unix.RTPROT_XORP:
-		return "xorp"
-	case unix.RTPROT_ZEBRA:
-		return "zebra"
-	default:
-		return "unknown"
-	}
-}
-
 // Translate route.type enum into semantic words
 func typeToString(typ int) string {
 	switch typ {
@@ -224,7 +174,7 @@ func dumpRouting(outputDir string) {
 		}
 
 		if route.Protocol != 0 {
-			routeStr += fmt.Sprintf(" proto %s", protocolToString(route.Protocol))
+			routeStr += " proto " + route.Protocol.String()
 		}
 
 		if route.Type != 0 {
